@@ -1,0 +1,1700 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jun Dave Ofrin | Web Developer & Editor Portfolio</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Raleway:wght@400;500;600;700&display=swap"
+        rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #2c3e50;
+            --secondary-color: #3498db;
+            --accent-color: #1abc9c;
+            --light-color: #ecf0f1;
+            --dark-color: #2c3e50;
+            --text-color: #333;
+            --text-light: #777;
+            --shadow: rgba(0, 0, 0, 0.1);
+            --card-bg: #fff;
+            --body-bg: #f9f9f9;
+            --nav-bg: #fff;
+            --transition: all 0.3s ease;
+            --border-radius: 15px;
+            --section-spacing: 5rem;
+        }
+
+        /* Dark Mode Variables */
+        .dark-mode {
+            --primary-color: #1a1a2e;
+            --secondary-color: #4d96ff;
+            --accent-color: #0d7377;
+            --light-color: #2d3047;
+            --dark-color: #0f0f1a;
+            --text-color: #e6e6e6;
+            --text-light: #a0a0a0;
+            --shadow: rgba(0, 0, 0, 0.3);
+            --card-bg: #1e1e2e;
+            --body-bg: #121212;
+            --nav-bg: #1a1a2e;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            line-height: 1.6;
+            color: var(--text-color);
+            background-color: var(--body-bg);
+            overflow-x: hidden;
+            transition: var(--transition);
+        }
+
+        h1,
+        h2,
+        h3,
+        h4 {
+            font-family: 'Raleway', sans-serif;
+            font-weight: 700;
+        }
+
+        /* Theme Toggle */
+        .theme-toggle {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            z-index: 1001;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: var(--card-bg);
+            border: 2px solid var(--accent-color);
+            box-shadow: 0 5px 15px var(--shadow);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            color: var(--text-color);
+            transition: var(--transition);
+        }
+
+        .theme-toggle:hover {
+            transform: rotate(30deg) scale(1.1);
+            background: var(--accent-color);
+            color: white;
+        }
+
+        .theme-toggle .fa-sun {
+            display: none;
+        }
+
+        .dark-mode .theme-toggle .fa-moon {
+            display: none;
+        }
+
+        .dark-mode .theme-toggle .fa-sun {
+            display: block;
+        }
+
+        /* Header Styles */
+        header {
+            background: linear-gradient(135deg, var(--primary-color) 0%, var(--dark-color) 100%);
+            color: #fff;
+            padding: 4rem 0 7rem;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            clip-path: polygon(0 0, 100% 0, 100% 90%, 0 100%);
+        }
+
+        .header-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MCA1MCI+PHBhdGggZmlsbD0icmdiYSgyNTUsMjU1LDI1NSwwLjA1KSIgZD0iTTI1IDhDNiA4IDggMjUgOCAyNXM4IDE3IDE3IDE3IDE3LTggMTctMTctMTctMTctMTctMTd6Ii8+PC9zdmc+');
+            opacity: 0.1;
+            z-index: 0;
+        }
+
+        .container {
+            width: 85%;
+            max-width: 1200px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Profile Image */
+        .profile-container {
+            position: relative;
+            display: inline-block;
+            margin-bottom: 2rem;
+        }
+
+        .profile-img {
+            width: 220px;
+            height: 220px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 6px solid rgba(255, 255, 255, 0.3);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+            margin-bottom: 1.5rem;
+            transition: var(--transition);
+            animation: float 4s ease-in-out infinite;
+        }
+
+        .profile-img:hover {
+            transform: scale(1.05);
+            border-color: var(--accent-color);
+            box-shadow: 0 0 40px rgba(26, 188, 156, 0.5);
+        }
+
+        @keyframes float {
+
+            0%,
+            100% {
+                transform: translateY(0) rotate(0deg);
+            }
+
+            33% {
+                transform: translateY(-15px) rotate(2deg);
+            }
+
+            66% {
+                transform: translateY(5px) rotate(-2deg);
+            }
+        }
+
+        h1 {
+            font-size: 3.8rem;
+            margin-bottom: 0.5rem;
+            opacity: 0;
+            animation: fadeInDown 1s ease forwards;
+            background: linear-gradient(45deg, #fff, var(--accent-color));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            text-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .tagline {
+            font-size: 1.6rem;
+            opacity: 0;
+            animation: fadeInDown 1s ease 0.3s forwards;
+            color: rgba(255, 255, 255, 0.9);
+            font-weight: 400;
+            margin-bottom: 1.5rem;
+            letter-spacing: 1px;
+        }
+
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Typewriter Effect */
+        .typewriter {
+            display: inline-block;
+            overflow: hidden;
+            border-right: 3px solid var(--accent-color);
+            white-space: nowrap;
+            margin: 0 auto;
+            letter-spacing: 2px;
+            animation: typing 3.5s steps(40, end), blink-caret 0.75s step-end infinite;
+        }
+
+        @keyframes typing {
+            from {
+                width: 0;
+            }
+
+            to {
+                width: 100%;
+            }
+        }
+
+        @keyframes blink-caret {
+
+            from,
+            to {
+                border-color: transparent;
+            }
+
+            50% {
+                border-color: var(--accent-color);
+            }
+        }
+
+        /* Navigation */
+        nav {
+            background: var(--nav-bg);
+            box-shadow: 0 5px 25px var(--shadow);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            transition: var(--transition);
+        }
+
+        nav.scrolled {
+            padding: 0.5rem 0;
+            backdrop-filter: blur(10px);
+            background: rgba(255, 255, 255, 0.95);
+        }
+
+        .dark-mode nav.scrolled {
+            background: rgba(26, 26, 46, 0.95);
+        }
+
+        nav ul {
+            display: flex;
+            justify-content: center;
+            list-style: none;
+            padding: 1.5rem 0;
+        }
+
+        nav ul li {
+            margin: 0 2rem;
+            position: relative;
+        }
+
+        nav ul li a {
+            color: var(--text-color);
+            text-decoration: none;
+            font-weight: 600;
+            padding: 0.5rem 0;
+            position: relative;
+            transition: var(--transition);
+            font-size: 1.1rem;
+        }
+
+        nav ul li a:after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 3px;
+            background: var(--accent-color);
+            bottom: 0;
+            left: 0;
+            transition: var(--transition);
+            border-radius: 2px;
+        }
+
+        nav ul li a:hover {
+            color: var(--accent-color);
+        }
+
+        nav ul li a:hover:after,
+        nav ul li a.active:after {
+            width: 100%;
+        }
+
+        /* Progress Indicator */
+        .progress-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: transparent;
+            z-index: 1001;
+        }
+
+        .progress-bar {
+            height: 100%;
+            background: linear-gradient(90deg, var(--secondary-color), var(--accent-color));
+            width: 0%;
+            transition: width 0.3s ease;
+            border-radius: 0 2px 2px 0;
+        }
+
+        /* Section Styles */
+        .section {
+            padding: var(--section-spacing) 0;
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.8s ease, transform 0.8s ease;
+        }
+
+        .section.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 4rem;
+            position: relative;
+            padding-bottom: 1.5rem;
+            font-size: 2.5rem;
+        }
+
+        .section-title:after {
+            content: '';
+            position: absolute;
+            width: 100px;
+            height: 5px;
+            background: var(--accent-color);
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            border-radius: 3px;
+            box-shadow: 0 5px 15px rgba(26, 188, 156, 0.3);
+        }
+
+        .section-bg {
+            background-color: var(--card-bg);
+            border-radius: var(--border-radius);
+            padding: 3.5rem;
+            box-shadow: 0 20px 50px var(--shadow);
+            transition: var(--transition);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .dark-mode .section-bg {
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .section-bg:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 30px 60px rgba(0, 0, 0, 0.2);
+        }
+
+        /* Projects Section - Single Project */
+        .projects-grid {
+            display: flex;
+            justify-content: center;
+            gap: 2.5rem;
+        }
+
+        .project {
+            background: var(--card-bg);
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            box-shadow: 0 15px 35px var(--shadow);
+            transition: var(--transition);
+            position: relative;
+            opacity: 0;
+            transform: translateY(20px);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            max-width: 800px;
+            width: 100%;
+        }
+
+        .project.animated {
+            animation: fadeInUp 0.6s ease forwards;
+        }
+
+        @keyframes fadeInUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .project:hover {
+            transform: translateY(-15px) scale(1.01);
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.25);
+        }
+
+        .project-img {
+            height: 300px;
+            width: 100%;
+            background: linear-gradient(45deg, var(--primary-color), var(--accent-color));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 4rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .project-img:after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(45deg, transparent, rgba(255, 255, 255, 0.1), transparent);
+            transform: translateX(-100%);
+        }
+
+        .project:hover .project-img:after {
+            animation: shimmer 2s infinite;
+        }
+
+        @keyframes shimmer {
+            100% {
+                transform: translateX(100%);
+            }
+        }
+
+        .project-content {
+            padding: 2.5rem;
+        }
+
+        .project-content h3 {
+            margin-bottom: 1.5rem;
+            color: var(--text-color);
+            font-size: 2rem;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .project-content h3 i {
+            color: var(--accent-color);
+        }
+
+        .project-content p {
+            color: var(--text-light);
+            margin-bottom: 2rem;
+            line-height: 1.8;
+            font-size: 1.1rem;
+        }
+
+        .project-tech {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin-top: 2rem;
+        }
+
+        .tech-tag {
+            background: var(--light-color);
+            padding: 0.8rem 1.5rem;
+            border-radius: 50px;
+            font-size: 1rem;
+            color: var(--text-color);
+            transition: var(--transition);
+            border: 2px solid transparent;
+            font-weight: 500;
+        }
+
+        .tech-tag:hover {
+            background: var(--accent-color);
+            color: white;
+            transform: translateY(-5px);
+            border-color: var(--accent-color);
+            box-shadow: 0 10px 20px rgba(26, 188, 156, 0.2);
+        }
+
+        /* Knowledge Section - Two Columns */
+        .knowledge-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 3rem;
+        }
+
+        @media (max-width: 768px) {
+            .knowledge-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .knowledge-column {
+            background: var(--card-bg);
+            padding: 2.5rem;
+            border-radius: var(--border-radius);
+            box-shadow: 0 15px 35px var(--shadow);
+            transition: var(--transition);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .knowledge-column:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.2);
+        }
+
+        .knowledge-column h3 {
+            color: var(--accent-color);
+            margin-bottom: 2rem;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            font-size: 1.8rem;
+            padding-bottom: 1rem;
+            border-bottom: 2px solid var(--light-color);
+        }
+
+        .knowledge-column h3 i {
+            font-size: 1.5rem;
+        }
+
+        .knowledge-list {
+            list-style: none;
+        }
+
+        .knowledge-item {
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+            padding: 1.2rem;
+            margin-bottom: 1rem;
+            background: var(--light-color);
+            border-radius: 10px;
+            transition: var(--transition);
+            border-left: 4px solid transparent;
+        }
+
+        .knowledge-item:hover {
+            transform: translateX(10px);
+            background: var(--accent-color);
+            border-left-color: var(--secondary-color);
+        }
+
+        .knowledge-item:hover .knowledge-icon,
+        .knowledge-item:hover .knowledge-name {
+            color: white;
+        }
+
+        .knowledge-icon {
+            width: 50px;
+            height: 50px;
+            background: var(--card-bg);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--accent-color);
+            font-size: 1.3rem;
+            transition: var(--transition);
+            flex-shrink: 0;
+        }
+
+        .knowledge-name {
+            font-weight: 600;
+            font-size: 1.1rem;
+            color: var(--text-color);
+            transition: var(--transition);
+        }
+
+        /* Contact Section */
+        .contact-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 3rem;
+            align-items: start;
+        }
+
+        .contact-info {
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+            padding: 1.8rem;
+            background: var(--light-color);
+            border-radius: var(--border-radius);
+            transition: var(--transition);
+            border-left: 4px solid transparent;
+        }
+
+        .contact-item:hover {
+            transform: translateX(10px);
+            background: var(--accent-color);
+            border-left-color: var(--secondary-color);
+        }
+
+        .contact-item:hover .contact-icon,
+        .contact-item:hover h4,
+        .contact-item:hover p {
+            color: white;
+        }
+
+        .contact-icon {
+            width: 65px;
+            height: 65px;
+            background: var(--card-bg);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--accent-color);
+            font-size: 1.6rem;
+            transition: var(--transition);
+            flex-shrink: 0;
+        }
+
+        .contact-item:hover .contact-icon {
+            background: rgba(255, 255, 255, 0.2);
+            transform: scale(1.1);
+        }
+
+        .social-links {
+            display: flex;
+            gap: 1.5rem;
+            margin-top: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .social-link {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: var(--light-color);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-color);
+            font-size: 1.4rem;
+            transition: var(--transition);
+            text-decoration: none;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .social-link:before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+            transition: var(--transition);
+        }
+
+        .social-link:hover:before {
+            left: 100%;
+        }
+
+        .social-link:hover {
+            background: var(--accent-color);
+            color: white;
+            transform: translateY(-8px) rotate(5deg);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.2);
+        }
+
+        /* Instagram Gradient */
+        .instagram-gradient {
+            background: linear-gradient(45deg, #405DE6, #5851DB, #833AB4, #C13584, #E1306C, #FD1D1D);
+            color: white !important;
+        }
+
+        .instagram-gradient:hover {
+            background: linear-gradient(45deg, #E1306C, #FD1D1D, #F56040, #F77737, #FCAF45, #FFDC80) !important;
+        }
+
+        /* YouTube Gradient */
+        .youtube-gradient {
+            background: linear-gradient(45deg, #FF0000, #FF3333);
+            color: white !important;
+        }
+
+        .youtube-gradient:hover {
+            background: linear-gradient(45deg, #CC0000, #FF0000) !important;
+        }
+
+        /* Facebook Gradient */
+        .facebook-gradient {
+            background: linear-gradient(45deg, #1877F2, #0A58CA);
+            color: white !important;
+        }
+
+        .facebook-gradient:hover {
+            background: linear-gradient(45deg, #0A58CA, #1877F2) !important;
+        }
+
+        /* Footer */
+        footer {
+            background: linear-gradient(135deg, var(--primary-color) 0%, var(--dark-color) 100%);
+            color: white;
+            text-align: center;
+            padding: 4rem 0;
+            position: relative;
+            clip-path: polygon(0 20%, 100% 0, 100% 100%, 0 100%);
+            margin-top: 5rem;
+        }
+
+        .footer-content {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 2rem;
+        }
+
+        .footer-logo {
+            font-size: 2.5rem;
+            font-weight: bold;
+            margin-bottom: 1rem;
+            background: linear-gradient(45deg, #fff, var(--accent-color));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .footer-links {
+            display: flex;
+            gap: 2.5rem;
+            margin: 1.5rem 0;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .footer-links a {
+            color: rgba(255, 255, 255, 0.8);
+            text-decoration: none;
+            transition: var(--transition);
+            font-weight: 500;
+        }
+
+        .footer-links a:hover {
+            color: var(--accent-color);
+            transform: translateY(-3px);
+        }
+
+        /* Back to Top Button */
+        .back-to-top {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 65px;
+            height: 65px;
+            background: var(--accent-color);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            cursor: pointer;
+            opacity: 0;
+            visibility: hidden;
+            transition: var(--transition);
+            z-index: 100;
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.2);
+            border: none;
+            border: 2px solid white;
+        }
+
+        .back-to-top.visible {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .back-to-top:hover {
+            background: var(--secondary-color);
+            transform: translateY(-5px) scale(1.1);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+        }
+
+        /* Modal Styles */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.85);
+            z-index: 2000;
+            justify-content: center;
+            align-items: center;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+            backdrop-filter: blur(5px);
+        }
+
+        .modal.active {
+            display: flex;
+            opacity: 1;
+        }
+
+        .modal-content {
+            background: var(--card-bg);
+            padding: 3rem;
+            border-radius: var(--border-radius);
+            max-width: 700px;
+            width: 90%;
+            max-height: 85vh;
+            overflow-y: auto;
+            position: relative;
+            transform: translateY(20px);
+            transition: transform 0.3s ease;
+            box-shadow: 0 30px 60px rgba(0, 0, 0, 0.4);
+        }
+
+        .modal.active .modal-content {
+            transform: translateY(0);
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 1.5rem;
+            right: 1.5rem;
+            background: none;
+            border: none;
+            font-size: 1.8rem;
+            color: var(--text-color);
+            cursor: pointer;
+            transition: var(--transition);
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal-close:hover {
+            color: var(--accent-color);
+            transform: rotate(90deg);
+            background: var(--light-color);
+        }
+
+        /* Button Styles */
+        .btn {
+            background: var(--accent-color);
+            color: white;
+            border: none;
+            padding: 1rem 2.5rem;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: var(--transition);
+            font-weight: 600;
+            font-family: 'Poppins', sans-serif;
+            font-size: 1.1rem;
+            letter-spacing: 0.5px;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.8rem;
+            box-shadow: 0 10px 20px rgba(26, 188, 156, 0.3);
+        }
+
+        .btn:hover {
+            background: var(--secondary-color);
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.2);
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 2px solid white;
+            color: white;
+        }
+
+        .btn-outline:hover {
+            background: white;
+            color: var(--primary-color);
+        }
+
+        /* Particle Background */
+        .particles {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        .particle {
+            position: absolute;
+            background: rgba(255, 255, 255, 0.3);
+            border-radius: 50%;
+            animation: float-particle 20s infinite linear;
+        }
+
+        @keyframes float-particle {
+            0% {
+                transform: translateY(0) rotate(0deg);
+            }
+
+            100% {
+                transform: translateY(-1000px) rotate(720deg);
+            }
+        }
+
+        /* Responsive Design */
+        @media (max-width: 992px) {
+            .container {
+                width: 90%;
+            }
+
+            h1 {
+                font-size: 3rem;
+            }
+
+            .section-title {
+                font-size: 2.2rem;
+            }
+
+            .project-img {
+                height: 250px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            nav ul {
+                flex-direction: column;
+                align-items: center;
+                gap: 1.2rem;
+                padding: 1.2rem 0;
+            }
+
+            nav ul li {
+                margin: 0;
+            }
+
+            .theme-toggle {
+                top: 10px;
+                right: 10px;
+                width: 45px;
+                height: 45px;
+            }
+
+            .profile-img {
+                width: 180px;
+                height: 180px;
+            }
+
+            h1 {
+                font-size: 2.5rem;
+            }
+
+            .tagline {
+                font-size: 1.3rem;
+            }
+
+            .section {
+                padding: 3rem 0;
+            }
+
+            .section-bg {
+                padding: 2.5rem;
+            }
+
+            .contact-item {
+                flex-direction: column;
+                text-align: center;
+                gap: 1rem;
+                padding: 1.5rem;
+            }
+
+            .social-links {
+                justify-content: center;
+            }
+        }
+
+        @media (max-width: 480px) {
+            h1 {
+                font-size: 2.2rem;
+            }
+
+            .section-title {
+                font-size: 1.8rem;
+            }
+
+            .btn {
+                padding: 0.8rem 1.8rem;
+                font-size: 1rem;
+            }
+
+            .project-content {
+                padding: 1.8rem;
+            }
+
+            .tech-tag {
+                padding: 0.6rem 1.2rem;
+                font-size: 0.9rem;
+            }
+
+            .social-link {
+                width: 50px;
+                height: 50px;
+                font-size: 1.2rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Theme Toggle -->
+    <button class="theme-toggle" id="themeToggle">
+        <i class="fas fa-moon"></i>
+        <i class="fas fa-sun"></i>
+    </button>
+
+    <!-- Progress Bar -->
+    <div class="progress-container">
+        <div class="progress-bar" id="progressBar"></div>
+    </div>
+
+    <!-- Header Section -->
+    <header>
+        <div class="header-bg"></div>
+        <div class="particles" id="particles"></div>
+
+        <div class="container">
+            <div class="profile-container">
+                <img src="pic ni jun.png" alt="Jun Dave Ofrin" class="profile-img" id="profileImage">
+            </div>
+
+            <h1>Jun Dave Ofrin</h1>
+            <p class="tagline"><span class="typewriter">Future Web Developer & Editor</span></p>
+            <p style="max-width: 600px; margin: 0 auto; opacity: 0.9; font-size: 1.1rem;">Grow with the Flow; We
+                Innovate, so We must Ideate</p>
+
+            <div style="margin-top: 3rem;">
+                <a href="#projects" class="btn btn-outline" style="text-decoration: none;">
+                    <i class="fas fa-code"></i> View My Project
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Navigation -->
+    <nav id="navbar">
+        <div class="container">
+            <ul>
+                <li><a href="#about" class="nav-link active">About</a></li>
+                <li><a href="#projects" class="nav-link">Projects</a></li>
+                <li><a href="#knowledge" class="nav-link">Knowledge</a></li>
+                <li><a href="#contact" class="nav-link">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main>
+        <!-- About Section -->
+        <section id="about" class="section">
+            <div class="container">
+                <h2 class="section-title">About Me</h2>
+                <div class="section-bg">
+                    <div class="about-content"
+                        style="display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center;">
+                        <div>
+                            <h3 style="color: var(--accent-color); margin-bottom: 1.5rem; font-size: 1.8rem;">Hello, I'm
+                                Jun Dave!</h3>
+                            <p style="margin-bottom: 1.5rem; color: var(--text-light); font-size: 1.1rem;">I'm a
+                                passionate BSIT freshman student with a keen interest in web development and video
+                                editing. My journey in tech began with curiosity about how things work digitally, and it
+                                has evolved into a dedicated pursuit of mastering both programming and creative editing.
+                            </p>
+                            <p style="margin-bottom: 1.5rem; color: var(--text-light); font-size: 1.1rem;">I believe in
+                                the power of clean code, intuitive design, and continuous learning. Every project is an
+                                opportunity to solve problems creatively and make digital experiences more accessible
+                                and engaging.</p>
+                            <div style="display: flex; gap: 2rem; margin-top: 3rem;">
+                                <div style="text-align: center;">
+                                    <div style="font-size: 2.5rem; color: var(--accent-color); font-weight: bold;">1
+                                    </div>
+                                    <div style="color: var(--text-light); font-weight: 500;">Major Project</div>
+                                </div>
+                                <div style="text-align: center;">
+                                    <div style="font-size: 2.5rem; color: var(--accent-color); font-weight: bold;">
+                                        Freshman</div>
+                                    <div style="color: var(--text-light); font-weight: 500;">BSIT Student</div>
+                                </div>
+                                <div style="text-align: center;">
+                                    <div style="font-size: 2.5rem; color: var(--accent-color); font-weight: bold;">100%
+                                    </div>
+                                    <div style="color: var(--text-light); font-weight: 500;">Passion & Dedication</div>
+                                </div>
+                            </div>
+                        </div>
+                        <div>
+                            <h4 style="color: var(--accent-color); margin-bottom: 1.5rem; font-size: 1.8rem;">My
+                                Development Philosophy</h4>
+                            <p style="margin-bottom: 1.5rem; color: var(--text-light); font-size: 1.1rem;">I build my
+                                projects by leveraging all available resources to maximize the potential of every
+                                outcome. In today's fast-paced era, speed and efficiency are essential, especially since
+                                most people judge a project by its results rather than the process.</p>
+                            <p style="margin-bottom: 1.5rem; color: var(--text-light); font-size: 1.1rem;">One of the
+                                most important lessons I've learned in programming is that no matter how much time you
+                                spend coding, the value lies in the quality of the final product.</p>
+                            <div
+                                style="background: var(--light-color); padding: 2rem; border-radius: var(--border-radius); margin-top: 2rem; border-left: 5px solid var(--accent-color);">
+                                <h5 style="margin-bottom: 1rem; color: var(--accent-color);">Currently Learning:</h5>
+                                <div style="display: flex; gap: 1rem; flex-wrap: wrap;">
+                                    <span
+                                        style="background: var(--accent-color); color: white; padding: 0.6rem 1.2rem; border-radius: 25px; font-weight: 500;">C#</span>
+                                    <span
+                                        style="background: var(--secondary-color); color: white; padding: 0.6rem 1.2rem; border-radius: 25px; font-weight: 500;">Vibe
+                                        Coding</span>
+                                    <span
+                                        style="background: var(--primary-color); color: white; padding: 0.6rem 1.2rem; border-radius: 25px; font-weight: 500;">Adobe
+                                        Suite</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Projects Section - Single Project -->
+        <section id="projects" class="section">
+            <div class="container">
+                <h2 class="section-title">Featured Project</h2>
+                <div class="projects-grid">
+                    <div class="project animated" style="animation-delay: 0.2s">
+                        <div class="project-img">
+                            <i class="fas fa-id-card"></i>
+                        </div>
+                        <div class="project-content">
+                            <h3><i class="fas fa-fingerprint"></i> RFID Attendance System</h3>
+                            <p style="font-size: 1.2rem; line-height: 1.8; color: var(--text-light);">
+                                Developed a comprehensive RFID-based attendance monitoring system for <strong>Crecencia
+                                    Drucila Lopez Senior High School</strong>.
+                                This innovative solution automates student attendance tracking, eliminating manual
+                                processes and reducing human error.
+                            </p>
+                            <p
+                                style="font-size: 1.1rem; line-height: 1.8; color: var(--text-light); margin-top: 1.5rem;">
+                                The system was built using <strong>vibe coding methodology</strong>, focusing on
+                                intuitive user experience and efficient data management.
+                                It seamlessly integrates with existing school infrastructure while providing real-time
+                                attendance data to administrators.
+                            </p>
+                            <div class="project-tech">
+                                <span class="tech-tag"><i class="fab fa-html5"></i> HTML5</span>
+                                <span class="tech-tag"><i class="fab fa-css3-alt"></i> CSS3</span>
+                                <span class="tech-tag"><i class="fab fa-js-square"></i> JavaScript</span>
+                                <span class="tech-tag"><i class="fas fa-file-excel"></i> Excel</span>
+                                <span class="tech-tag"><i class="fab fa-google"></i> Google Sheets</span>
+                                <span class="tech-tag"><i class="fas fa-rss"></i> RFID Technology</span>
+                            </div>
+                            <div style="margin-top: 2.5rem; display: flex; gap: 1.5rem;">
+                                <button class="btn project-view-btn" data-project="1" style="text-decoration: none;">
+                                    <i class="fas fa-info-circle"></i> Project Details
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Knowledge Section - Two Columns -->
+        <section id="knowledge" class="section">
+            <div class="container">
+                <h2 class="section-title">Knowledge</h2>
+                <div class="knowledge-grid">
+                    <!-- Programming Knowledge Column -->
+                    <div class="knowledge-column">
+                        <h3><i class="fas fa-code"></i> Programming & Development</h3>
+                        <ul class="knowledge-list">
+                            <li class="knowledge-item">
+                                <div class="knowledge-icon">
+                                    <i class="fab fa-html5"></i>
+                                </div>
+                                <span class="knowledge-name">HTML5</span>
+                            </li>
+                            <li class="knowledge-item">
+                                <div class="knowledge-icon">
+                                    <i class="fab fa-css3-alt"></i>
+                                </div>
+                                <span class="knowledge-name">CSS3</span>
+                            </li>
+                            <li class="knowledge-item">
+                                <div class="knowledge-icon">
+                                    <i class="fab fa-js-square"></i>
+                                </div>
+                                <span class="knowledge-name">JavaScript</span>
+                            </li>
+                            <li class="knowledge-item">
+                                <div class="knowledge-icon">
+                                    <i class="fab fa-java"></i>
+                                </div>
+                                <span class="knowledge-name">Java</span>
+                            </li>
+                            <li class="knowledge-item">
+                                <div class="knowledge-icon">
+                                    <i class="fas fa-c"></i>
+                                </div>
+                                <span class="knowledge-name">C#</span>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <!-- Editing Knowledge Column -->
+                    <div class="knowledge-column">
+                        <h3><i class="fas fa-video"></i> Video & Photo Editing</h3>
+                        <ul class="knowledge-list">
+                            <li class="knowledge-item">
+                                <div class="knowledge-icon">
+                                    <i class="fas fa-scissors"></i>
+                                </div>
+                                <span class="knowledge-name">CapCut</span>
+                            </li>
+                            <li class="knowledge-item">
+                                <div class="knowledge-icon">
+                                    <i class="fas fa-camera-retro"></i>
+                                </div>
+                                <span class="knowledge-name">Photoshop</span>
+                            </li>
+                            <li class="knowledge-item">
+                                <div class="knowledge-icon">
+                                    <i class="fas fa-film"></i>
+                                </div>
+                                <span class="knowledge-name">Premiere Pro</span>
+                            </li>
+                            <li class="knowledge-item">
+                                <div class="knowledge-icon">
+                                    <i class="fas fa-magic"></i>
+                                </div>
+                                <span class="knowledge-name">After Effects</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section id="contact" class="section">
+            <div class="container">
+                <h2 class="section-title">Let's Connect</h2>
+                <div class="section-bg">
+                    <div class="contact-content">
+                        <div class="contact-info">
+                            <div class="contact-item">
+                                <div class="contact-icon">
+                                    <i class="fas fa-envelope"></i>
+                                </div>
+                                <div>
+                                    <h4>Email Address</h4>
+                                    <p>0325-1244@lspu.edu.ph</p>
+                                </div>
+                            </div>
+
+                            <div class="contact-item">
+                                <div class="contact-icon">
+                                    <i class="fas fa-map-marker-alt"></i>
+                                </div>
+                                <div>
+                                    <h4>Location</h4>
+                                    <p>San Pablo City, Laguna 4000, Philippines</p>
+                                </div>
+                            </div>
+
+                            <div class="contact-item">
+                                <div class="contact-icon">
+                                    <i class="fas fa-graduation-cap"></i>
+                                </div>
+                                <div>
+                                    <h4>Education Status</h4>
+                                    <p>Freshman - BS in Information Technology</p>
+                                </div>
+                            </div>
+
+                            <div class="contact-item">
+                                <div class="contact-icon">
+                                    <i class="fas fa-clock"></i>
+                                </div>
+                                <div>
+                                    <h4>Availability</h4>
+                                    <p>Open for Internships & Projects</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div>
+                            <h4 style="margin-bottom: 1.5rem; color: var(--accent-color);">Connect on Social Media</h4>
+                            <div class="social-links">
+                                <a href="https://www.instagram.com/pxfrqct/" class="social-link instagram-gradient"
+                                    target="_blank" title="Instagram">
+                                    <i class="fab fa-instagram"></i>
+                                </a>
+                                <a href="https://www.youtube.com/@JunDaveOfrin" class="social-link youtube-gradient"
+                                    target="_blank" title="YouTube">
+                                    <i class="fab fa-youtube"></i>
+                                </a>
+                                <a href="https://www.facebook.com/Dave1.io/" class="social-link facebook-gradient"
+                                    target="_blank" title="Facebook">
+                                    <i class="fab fa-facebook-f"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-logo">JUN DAVE</div>
+                <p style="max-width: 600px; margin: 0 auto 1.5rem; opacity: 0.9; font-size: 1.1rem;">"Everybody wanted
+                    to know what I would do if I didn't win... I guess we'll never know!"</p>
+                <p>-Kanye West</p>
+
+                <div class="footer-links">
+                    <a href="#about">About</a>
+                    <a href="#projects">Projects</a>
+                    <a href="#knowledge">Knowledge</a>
+                    <a href="#contact">Contact</a>
+                </div>
+
+                <div style="margin-top: 2.5rem; opacity: 0.8; font-size: 0.95rem;">
+                    <p>&copy; 2025 Jun Dave Ofrin</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Back to Top Button -->
+    <button class="back-to-top" id="backToTop">
+        <i class="fas fa-arrow-up"></i>
+    </button>
+
+    <!-- Project Details Modal -->
+    <div class="modal" id="projectModal">
+        <div class="modal-content">
+            <button class="modal-close" id="modalClose">&times;</button>
+            <div id="modalContent">
+                <!-- Modal content will be loaded here -->
+            </div>
+        </div>
+    </div>
+
+    <!-- JavaScript -->
+    <script>
+        // DOM Elements
+        const themeToggle = document.getElementById('themeToggle');
+        const profileImage = document.getElementById('profileImage');
+        const backToTop = document.getElementById('backToTop');
+        const progressBar = document.getElementById('progressBar');
+        const nav = document.getElementById('navbar');
+        const navLinks = document.querySelectorAll('.nav-link');
+        const sections = document.querySelectorAll('.section');
+        const particlesContainer = document.getElementById('particles');
+        const projectModal = document.getElementById('projectModal');
+        const modalClose = document.getElementById('modalClose');
+        const modalContent = document.getElementById('modalContent');
+        const projectViewBtns = document.querySelectorAll('.project-view-btn');
+
+        // Image URLs
+        const lightModeImage = 'pic ni jun.png';
+        const darkModeImage = 'tulogTime.png';
+
+        // Dark Mode Toggle with Automatic Image Switching
+        themeToggle.addEventListener('click', () => {
+            const isDarkMode = !document.body.classList.contains('dark-mode');
+            document.body.classList.toggle('dark-mode');
+
+            // Change profile image based on theme
+            if (isDarkMode) {
+                // Switching to dark mode
+                profileImage.src = darkModeImage;
+                profileImage.alt = "Jun Dave Ofrin - Resting Mode";
+            } else {
+                // Switching to light mode
+                profileImage.src = lightModeImage;
+                profileImage.alt = "Jun Dave Ofrin";
+            }
+
+            // Add pulse animation to profile image
+            profileImage.style.animation = 'none';
+            setTimeout(() => {
+                profileImage.style.animation = 'float 4s ease-in-out infinite';
+            }, 10);
+
+            // Save preference to localStorage
+            localStorage.setItem('darkMode', isDarkMode);
+
+            // Add animation to toggle button
+            themeToggle.style.transform = 'rotate(180deg)';
+            setTimeout(() => {
+                themeToggle.style.transform = 'rotate(0deg)';
+            }, 300);
+        });
+
+        // Check for saved dark mode preference on page load
+        if (localStorage.getItem('darkMode') === 'true') {
+            document.body.classList.add('dark-mode');
+            profileImage.src = darkModeImage;
+            profileImage.alt = "Jun Dave Ofrin - Resting Mode";
+        } else {
+            profileImage.src = lightModeImage;
+            profileImage.alt = "Jun Dave Ofrin";
+        }
+
+        // Project Details
+        const projectDetails = {
+            1: {
+                title: "RFID Attendance System",
+                description: "A comprehensive RFID-based attendance monitoring system for Crecencia Drucila Lopez Senior High School.",
+                longDescription: `
+                    <p style="margin-bottom: 1.5rem; color: var(--text-light); font-size: 1.1rem; line-height: 1.8;">
+                        This project was developed to address the manual attendance tracking challenges faced by Crecencia Drucila Lopez Senior High School. 
+                        The system automates the entire attendance process using RFID technology, providing real-time monitoring and accurate data collection.
+                    </p>
+                    
+                    <p style="margin-bottom: 1.5rem; color: var(--text-light); font-size: 1.1rem; line-height: 1.8;">
+                        <strong>Key Features:</strong>
+                    </p>
+                    <ul style="margin-bottom: 1.5rem; color: var(--text-light); padding-left: 1.5rem;">
+                        <li style="margin-bottom: 0.8rem;">RFID-based student identification and tracking</li>
+                        <li style="margin-bottom: 0.8rem;">Real-time attendance monitoring dashboard</li>
+                        <li style="margin-bottom: 0.8rem;">Automated Excel and Google Sheets integration</li>
+                        <li style="margin-bottom: 0.8rem;">User-friendly web interface for administrators</li>
+                        <li style="margin-bottom: 0.8rem;">Detailed attendance reports and analytics</li>
+                        <li>Secure data management system</li>
+                    </ul>
+                    
+                    <p style="margin-bottom: 1.5rem; color: var(--text-light); font-size: 1.1rem; line-height: 1.8;">
+                        <strong>Technology Stack:</strong> This project was built using HTML5, CSS3, and JavaScript for the frontend interface, 
+                        with Excel and Google Sheets integration for data management. The system utilizes vibe coding methodology for optimal 
+                        user experience and efficient development workflow.
+                    </p>
+                    
+                    <p style="margin-bottom: 1.5rem; color: var(--text-light); font-size: 1.1rem; line-height: 1.8;">
+                        <strong>Impact:</strong> The system significantly reduced manual errors, saved administrative time by approximately 70%, 
+                        and provided accurate, real-time attendance data for better decision-making.
+                    </p>
+                `,
+                technologies: ["HTML5", "CSS3", "JavaScript", "Excel", "Google Sheets", "RFID Technology"],
+                features: ["RFID Student Tracking", "Real-time Monitoring", "Automated Reporting", "Data Analytics", "User Management"]
+            }
+        };
+
+        // Open project modal
+        projectViewBtns.forEach(btn => {
+            btn.addEventListener('click', function () {
+                const projectId = this.getAttribute('data-project');
+                const project = projectDetails[projectId];
+
+                if (project) {
+                    modalContent.innerHTML = `
+                        <h2 style="color: var(--accent-color); margin-bottom: 1.5rem; font-size: 2rem; display: flex; align-items: center; gap: 1rem;">
+                            <i class="fas fa-fingerprint"></i> ${project.title}
+                        </h2>
+                        ${project.longDescription}
+                        
+                        <div style="margin-bottom: 2rem;">
+                            <h4 style="color: var(--accent-color); margin-bottom: 1rem; font-size: 1.3rem;">Technologies Used:</h4>
+                            <div style="display: flex; flex-wrap: wrap; gap: 1rem;">
+                                ${project.technologies.map(tech => `
+                                    <span style="background: var(--light-color); padding: 0.8rem 1.5rem; border-radius: 50px; font-size: 1rem; color: var(--text-color); border: 2px solid transparent; transition: var(--transition);">
+                                        ${tech}
+                                    </span>
+                                `).join('')}
+                            </div>
+                        </div>
+                        
+                        <div style="background: var(--light-color); padding: 1.5rem; border-radius: var(--border-radius); border-left: 5px solid var(--accent-color);">
+                            <h4 style="color: var(--accent-color); margin-bottom: 1rem; font-size: 1.3rem;">Project Highlights:</h4>
+                            <ul style="color: var(--text-light); padding-left: 1.5rem;">
+                                ${project.features.map(feature => `<li style="margin-bottom: 0.8rem; font-size: 1.1rem;">${feature}</li>`).join('')}
+                            </ul>
+                        </div>
+                    `;
+
+                    projectModal.classList.add('active');
+                    document.body.style.overflow = 'hidden';
+                }
+            });
+        });
+
+        // Close modal
+        modalClose.addEventListener('click', () => {
+            projectModal.classList.remove('active');
+            document.body.style.overflow = 'auto';
+        });
+
+        // Close modal when clicking outside
+        projectModal.addEventListener('click', (e) => {
+            if (e.target === projectModal) {
+                projectModal.classList.remove('active');
+                document.body.style.overflow = 'auto';
+            }
+        });
+
+        // Create Particles Background
+        function createParticles() {
+            const particleCount = 60;
+
+            for (let i = 0; i < particleCount; i++) {
+                const particle = document.createElement('div');
+                particle.classList.add('particle');
+
+                // Random size and position
+                const size = Math.random() * 8 + 3;
+                const posX = Math.random() * 100;
+                const delay = Math.random() * 20;
+                const duration = Math.random() * 10 + 20;
+
+                particle.style.width = `${size}px`;
+                particle.style.height = `${size}px`;
+                particle.style.left = `${posX}%`;
+                particle.style.animationDelay = `${delay}s`;
+                particle.style.animationDuration = `${duration}s`;
+                particle.style.opacity = Math.random() * 0.4 + 0.1;
+
+                particlesContainer.appendChild(particle);
+            }
+        }
+
+        // Scroll Progress Bar
+        function updateProgressBar() {
+            const winScroll = document.body.scrollTop || document.documentElement.scrollTop;
+            const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+            const scrolled = (winScroll / height) * 100;
+            progressBar.style.width = scrolled + "%";
+        }
+
+        // Section Animation on Scroll
+        function animateOnScroll() {
+            // Update progress bar
+            updateProgressBar();
+
+            // Sticky nav with background
+            if (window.scrollY > 100) {
+                nav.classList.add('scrolled');
+            } else {
+                nav.classList.remove('scrolled');
+            }
+
+            // Back to top button visibility
+            if (window.scrollY > 500) {
+                backToTop.classList.add('visible');
+            } else {
+                backToTop.classList.remove('visible');
+            }
+
+            // Section animation on scroll
+            sections.forEach(section => {
+                const sectionTop = section.getBoundingClientRect().top;
+                const windowHeight = window.innerHeight;
+
+                if (sectionTop < windowHeight - 100) {
+                    section.classList.add('visible');
+                }
+            });
+
+            // Active nav link based on scroll position
+            let current = '';
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                const sectionHeight = section.clientHeight;
+                if (scrollY >= (sectionTop - 200)) {
+                    current = section.getAttribute('id');
+                }
+            });
+
+            navLinks.forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('href').substring(1) === current) {
+                    link.classList.add('active');
+                }
+            });
+        }
+
+        // Smooth scrolling for navigation links
+        navLinks.forEach(link => {
+            link.addEventListener('click', function (e) {
+                e.preventDefault();
+                const targetId = this.getAttribute('href');
+
+                if (targetId === '#') return;
+
+                const targetSection = document.querySelector(targetId);
+
+                window.scrollTo({
+                    top: targetSection.offsetTop - 80,
+                    behavior: 'smooth'
+                });
+
+                // Update active nav link
+                navLinks.forEach(link => link.classList.remove('active'));
+                this.classList.add('active');
+            });
+        });
+
+        // Back to top functionality
+        backToTop.addEventListener('click', () => {
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        });
+
+        // Initialize on page load
+        window.addEventListener('DOMContentLoaded', () => {
+            // Create particles
+            createParticles();
+
+            // Animate header elements
+            document.querySelector('h1').style.animationPlayState = 'running';
+            document.querySelector('.tagline').style.animationPlayState = 'running';
+
+            // Trigger initial section animations for elements in viewport
+            animateOnScroll();
+
+            // Add hover effects to knowledge items
+            document.querySelectorAll('.knowledge-item').forEach(item => {
+                item.addEventListener('mouseenter', function () {
+                    this.style.transform = 'translateX(10px)';
+                });
+
+                item.addEventListener('mouseleave', function () {
+                    this.style.transform = 'translateX(0)';
+                });
+            });
+        });
+
+        // Add scroll event listener
+        window.addEventListener('scroll', animateOnScroll);
+
+        // Add hover effect to project item
+        document.querySelector('.project').addEventListener('mouseenter', function () {
+            this.style.transform = 'translateY(-15px) scale(1.01)';
+        });
+
+        document.querySelector('.project').addEventListener('mouseleave', function () {
+            this.style.transform = 'translateY(0) scale(1)';
+        });
+
+        // Add keyboard accessibility for theme toggle
+        themeToggle.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter' || e.key === ' ') {
+                e.preventDefault();
+                themeToggle.click();
+            }
+        });
+
+        // Close modal with Escape key
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && projectModal.classList.contains('active')) {
+                projectModal.classList.remove('active');
+                document.body.style.overflow = 'auto';
+            }
+        });
+
+        // Add console greeting
+        console.log('%c👋 Hello! Thanks for checking out my portfolio.', 'color: #1abc9c; font-size: 16px; font-weight: bold;');
+        console.log('%cBuilt with HTML, CSS, and JavaScript by Jun Dave Ofrin', 'color: #3498db; font-size: 14px;');
+        console.log('%c💡 Tip: Toggle dark mode to see the special profile picture!', 'color: #e74c12; font-size: 13px;');
+    </script>
+</body>
+
+</html>
